@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>플로뜰리에(Flottelier) — 디자인 구성요소 제작 및 디자인 시스템 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* === 플로뜰리에 Primitives === */
+      --flot-white-1000: #FFFFFF;
+      --flot-black-1000: #121816;
+      
+      --flot-green-50: #EBF4F0;
+      --flot-green-100: #D3E8DF;
+      --flot-green-500: #2E5A44;
+      --flot-green-700: #1E3D2E;
+      --flot-green-800: #142B20;
+      --flot-green-900: #0D1C15;
+      
+      --flot-brown-50: #F8F5F1;
+      --flot-brown-100: #EFE8DF;
+      --flot-brown-500: #6B4E3D;
+      --flot-brown-700: #4A3528;
+      --flot-brown-800: #33231A;
+      
+      --flot-ecru-100: #FAF7F2;
+      --flot-ecru-500: #E8DFD1;
+      --flot-ecru-700: #C2B4A0;
+      
+      --flot-sage-100: #D8EADF;
+      --flot-sage-500: #3E8A68;
+      --flot-sage-700: #235F44;
+      
+      --flot-petal-100: #FCE8E4;
+      --flot-petal-500: #E28878;
+      --flot-petal-700: #BF5E4C;
+      
+      --flot-orange-100: #FEF3C7;
+      --flot-orange-500: #D97706;
+      --flot-orange-700: #B45309;
+      --flot-orange-800: #853805;
+      
+      --flot-red-100: #FEE2E2;
+      --flot-red-500: #DC2626;
+      --flot-red-700: #B91C1C;
+      
+      --flot-gray-50: #F9FAFB;
+      --flot-gray-100: #F3F4F6;
+      --flot-gray-200: #E5E7EB;
+      --flot-gray-500: #6B7280;
+      --flot-gray-700: #374151;
+      --flot-gray-900: #111827;
+
+      /* === 플로뜰리에 Semantic Color Tokens === */
+      --color-bg-canvas: #F8FAF9;
+      --color-bg-surface: #FFFFFF;
+      --color-bg-subtle: #F0F5F2;
+      --color-bg-brand: #2E5A44;
+      --color-bg-brand-hover: #1E3D2E;
+      --color-bg-inverse: #111827;
+      
+      --color-border-default: #E5E7EB;
+      --color-border-strong: #9CA3AF;
+      --color-border-brand: #2E5A44;
+      --color-border-focus: #1E3D2E;
+      
+      --color-text-primary: #111827;
+      --color-text-secondary: #374151;
+      --color-text-muted: #6B7280;
+      --color-text-brand: #2E5A44;
+      --color-text-on-brand: #FFFFFF;
+      
+      --color-text-success: #1E3D2E;
+      --color-text-warning: #B45309;
+      --color-text-danger: #B91C1C;
+      --color-icon-default: #374151;
+      
+      --color-bg-success: #D8EADF;
+      --color-bg-warning: #FEF3C7;
+      --color-bg-danger: #FEE2E2;
+      --color-bg-selected: #EBF4F0;
+      --color-bg-review: #FAF3E8;
+      --color-bg-disabled: #E5E7EB;
+      
+      --color-bg-danger-strong: #B91C1C;
+      --color-bg-danger-hover: #991B1B;
+      --color-border-danger: #DC2626;
+      --color-bg-success-strong: #1E3D2E;
+      --color-bg-warning-strong: #853805;
+
+      /* Spacing */
+      --spacing-0: 0px;
+      --spacing-4: 4px;
+      --spacing-8: 8px;
+      --spacing-12: 12px;
+      --spacing-16: 16px;
+      --spacing-20: 20px;
+      --spacing-24: 24px;
+      --spacing-32: 32px;
+      --spacing-40: 40px;
+      --spacing-48: 48px;
+      --spacing-64: 64px;
+
+      /* Radius */
+      --radius-0: 0px;
+      --radius-4: 4px;
+      --radius-8: 8px;
+      --radius-12: 12px;
+      --radius-16: 16px;
+      --radius-24: 24px;
+      --radius-full: 9999px;
+
+      /* Shadows */
+      --shadow-card: 0px 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow-floating: 0px 8px 24px rgba(0, 0, 0, 0.12);
+      --shadow-overlay: 0px 16px 40px rgba(0, 0, 0, 0.16);
+
+      --font-kr: 'Noto Sans KR', sans-serif;
+      --font-serif: 'Shippori Mincho', serif;
+      --font-en: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-kr);
+      background-color: #0b1118;
+      color: #111827;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* 상단 네비게이터 툴바 */
+    .top-toolbar {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(18, 24, 34, 0.88);
+      backdrop-filter: blur(16px);
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .top-toolbar select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .top-toolbar .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .top-toolbar .nav-btn:hover {
+      background: var(--color-bg-brand);
+      color: #fff;
+    }
+
+    /* 모든 보드를 담는 메인 컨테이너 */
+    .boards-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      width: 100%;
+      max-width: 1280px;
+    }
+
+    /* 개별 보드 카드 (Figma 슬라이드와 1:1 대응) */
+    .board-frame {
+      background: #F8FAF9;
+      border-radius: 28px;
+      padding: 48px 56px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .board-header {
+      margin-bottom: 28px;
+    }
+
+    .board-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #12281D;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .board-subtitle {
+      font-size: 0.95rem;
+      color: #4B5563;
+      line-height: 1.6;
+    }
+
+    .board-meta {
+      font-size: 0.8rem;
+      font-family: var(--font-en);
+      color: var(--color-bg-brand);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 10px;
+    }
+
+    /* =======================================================
+       1. 표지 (COVER)
+       ======================================================= */
+    .board-cover {
+      background: #11221A;
+      color: #ffffff;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 28px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: #2E5A44;
+      color: #FAF7F2;
+      padding: 8px 24px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 15px rgba(46, 90, 68, 0.4);
+    }
+
+    .cover-title {
+      font-family: var(--font-en);
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .cover-title span {
+      display: block;
+      font-family: var(--font-kr);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: #E28878;
+      margin-top: 8px;
+    }
+
+    .cover-desc {
+      font-size: 1.1rem;
+      color: #D1E0D7;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .cover-tags {
+      font-size: 0.95rem;
+      color: #8CA899;
+      margin-bottom: 36px;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-divider {
+      width: 480px;
+      max-width: 80%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.18);
+      margin-bottom: 28px;
+    }
+
+    .cover-specs {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      color: #A3C0B1;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+
+    /* =======================================================
+       2. GETTING STARTED
+       ======================================================= */
+    .getting-started-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .step-num {
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--color-bg-brand);
+    }
+
+    .step-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .step-desc {
+      font-size: 0.92rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+
+    /* =======================================================
+       3. FOUNDATIONS — COLORS
+       ======================================================= */
+    .color-section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .swatch-item {
+      height: 90px;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s;
+    }
+
+    .swatch-item:hover {
+      transform: scale(1.02);
+    }
+
+    .swatch-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .swatch-var {
+      font-size: 0.68rem;
+      font-family: var(--font-en);
+      opacity: 0.85;
+    }
+
+    /* =======================================================
+       4. FOUNDATIONS — TYPOGRAPHY
+       ======================================================= */
+    .typo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .typo-row {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .typo-sample {
+      color: #111827;
+    }
+
+    .typo-meta {
+      font-size: 0.75rem;
+      font-family: var(--font-en);
+      color: #6B7280;
+    }
+
+    /* =======================================================
+       5. FOUNDATIONS — SPACING & SIZING
+       ======================================================= */
+    .spacing-scale-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spacing-row {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      font-family: var(--font-en);
+      color: #374151;
+    }
+
+    .spacing-bar {
+      height: 18px;
+      background: var(--color-bg-brand);
+      border-radius: 4px;
+    }
+
+    .control-sizing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .size-box {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      height: 140px;
+    }
+
+    .control-sample {
+      background: var(--color-bg-brand);
+      border-radius: 8px;
+      width: 80%;
+    }
+
+    .size-label {
+      font-size: 0.78rem;
+      font-family: var(--font-en);
+      color: #4B5563;
+    }
+
+    /* =======================================================
+       6. FOUNDATIONS — RADIUS & EFFECTS
+       ======================================================= */
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 14px;
+    }
+
+    .radius-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .radius-shape {
+      width: 64px;
+      height: 64px;
+      background: #EBF4F0;
+      border: 1.5px solid var(--color-bg-brand);
+    }
+
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .shadow-card-item {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* =======================================================
+       7. COMPONENTS — BUTTON (24 Variants)
+       ======================================================= */
+    .button-table {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 20px;
+      margin-top: 24px;
+      background: #F0F5F2;
+      padding: 32px;
+      border-radius: 20px;
+    }
+
+    .btn-sample {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-kr);
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      width: 100%;
+    }
+
+    .btn-lg { height: 48px; font-size: 0.95rem; padding: 0 20px; }
+    .btn-md { height: 40px; font-size: 0.88rem; padding: 0 16px; }
+
+    /* Primary */
+    .btn-primary-default { background: var(--color-bg-brand); color: #FFF; }
+    .btn-primary-hover { background: var(--color-bg-brand-hover); color: #FFF; }
+    .btn-primary-active { background: var(--flot-green-800); color: #FFF; outline: 2px solid var(--color-bg-brand); }
+    .btn-primary-disabled { background: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
+
+    /* Outline / Secondary */
+    .btn-outline-default { background: #FFF; border-color: var(--color-bg-brand); color: var(--color-bg-brand); }
+    .btn-outline-hover { background: #EBF4F0; border-color: var(--color-bg-brand); color: var(--color-bg-brand); }
+    .btn-outline-active { background: #D3E8DF; border-color: var(--color-bg-brand); color: var(--color-bg-brand); }
+    .btn-outline-disabled { background: #F3F4F6; border-color: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
+
+    /* Danger / Accent */
+    .btn-danger-default { background: var(--flot-red-700); color: #FFF; }
+    .btn-danger-hover { background: var(--flot-red-500); color: #FFF; }
+    .btn-danger-active { background: #991B1B; color: #FFF; outline: 2px solid var(--flot-red-700); }
+    .btn-danger-disabled { background: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
+
+    /* =======================================================
+       8. COMPONENTS — BADGE (10 Variants)
+       ======================================================= */
+    .badge-variants-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+      background: #F0F5F2;
+      padding: 32px;
+      border-radius: 20px;
+      align-items: center;
+    }
+
+    .badge-sample {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-sm { height: 28px; padding: 0 14px; font-size: 0.78rem; }
+    .badge-md { height: 36px; padding: 0 18px; font-size: 0.88rem; }
+
+    .badge-default { background: #FFFFFF; border-color: #D1D5DB; color: #374151; }
+    .badge-brand { background: #EBF4F0; border-color: var(--color-bg-brand); color: var(--color-bg-brand); }
+    .badge-success { background: #D8EADF; border-color: #235F44; color: #235F44; }
+    .badge-warning { background: #FEF3C7; border-color: #D97706; color: #B45309; }
+    .badge-danger { background: #FEE2E2; border-color: #DC2626; color: #B91C1C; }
+
+    /* =======================================================
+       9. COMPONENTS — PROGRESS (10 Variants)
+       ======================================================= */
+    .progress-table {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: #F0F5F2;
+      padding: 32px;
+      border-radius: 20px;
+      margin-top: 24px;
+    }
+
+    .progress-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill-brand { background: var(--color-bg-brand); height: 100%; border-radius: 999px; }
+    .progress-fill-success { background: var(--flot-green-700); height: 100%; border-radius: 999px; }
+
+    /* =======================================================
+       10. COMPONENTS — QUESTION / STEP NUMBER (12 Variants)
+       ======================================================= */
+    .qnumber-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      background: #F0F5F2;
+      padding: 32px;
+      border-radius: 20px;
+      margin-top: 24px;
+      justify-items: center;
+    }
+
+    .qnumber-bubble {
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: var(--font-en);
+      border: 1.5px solid transparent;
+    }
+
+    .qnum-sm { width: 36px; height: 36px; font-size: 0.85rem; }
+    .qnum-md { width: 48px; height: 48px; font-size: 1.05rem; }
+
+    .qnum-default { background: #FFFFFF; border-color: #E5E7EB; color: #374151; }
+    .qnum-active { background: var(--color-bg-brand); color: #FFFFFF; }
+    .qnum-selected { background: #EBF4F0; border-color: var(--color-bg-brand); color: var(--color-bg-brand); }
+    .qnum-success { background: #D8EADF; border-color: #235F44; color: #235F44; }
+    .qnum-danger { background: #FEE2E2; border-color: #DC2626; color: #B91C1C; }
+    .qnum-warning { background: #FEF3C7; border-color: #D97706; color: #B45309; }
+
+    /* =======================================================
+       11. COMPONENTS — QUIZ / RITUAL OPTION (8 States)
+       ======================================================= */
+    .option-states-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .option-item {
+      min-height: 64px;
+      border-radius: 16px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid #E5E7EB;
+      font-size: 0.95rem;
+      color: #1F2937;
+      transition: all 0.2s;
+    }
+
+    .option-prefix {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: #F3F4F6;
+      color: #4B5563;
+    }
+
+    .opt-default {}
+    .opt-hover { border-color: var(--color-bg-brand); }
+    .opt-focus { border-color: var(--color-bg-brand); outline: 2px solid var(--color-bg-brand); }
+    .opt-selected { background: #EBF4F0; border-color: var(--color-bg-brand); color: var(--color-bg-brand); font-weight: 600; }
+    .opt-selected .option-prefix { background: var(--color-bg-brand); color: #FFF; }
+    .opt-success { background: #D8EADF; border-color: #235F44; color: #1E3D2E; font-weight: 600; }
+    .opt-success .option-prefix { background: #235F44; color: #FFF; }
+    .opt-danger { background: #FEE2E2; border-color: #DC2626; color: #B91C1C; }
+    .opt-danger .option-prefix { background: #DC2626; color: #FFF; }
+    .opt-disabled { background: #F3F4F6; color: #9CA3AF; border-color: #E5E7EB; cursor: not-allowed; }
+    .opt-review { background: #FAF3E8; border-color: #D97706; color: #853805; }
+    .opt-review .option-prefix { background: #D97706; color: #FFF; }
+
+    /* =======================================================
+       12. COMPONENTS — TIMER (3 States)
+       ======================================================= */
+    .timer-variants-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .timer-box {
+      border-radius: 999px;
+      padding: 12px 32px;
+      font-family: var(--font-en);
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid transparent;
+    }
+
+    .timer-default { background: #FFFFFF; border-color: #E5E7EB; color: #111827; }
+    .timer-warning { background: #FEF3C7; border-color: #D97706; color: #B45309; }
+    .timer-danger { background: #FEE2E2; border-color: #DC2626; color: #B91C1C; }
+
+    /* =======================================================
+       13. COMPONENTS — CARD (4 Types)
+       ======================================================= */
+    .cards-demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .demo-card {
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 180px;
+      transition: transform 0.2s;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-meta-tag {
+      font-size: 0.78rem;
+      font-family: var(--font-en);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .demo-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .demo-card p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .card-basic { background: #FFFFFF; border: 1px solid #E5E7EB; color: #111827; }
+    .card-basic .card-meta-tag { color: #6B7280; }
+
+    .card-stat { background: #FFFFFF; border: 1.5px solid var(--color-bg-brand); color: var(--color-bg-brand); }
+    .card-stat .card-meta-tag { color: var(--color-bg-brand); }
+
+    .card-explanation { background: #EBF4F0; border: 1px solid var(--color-bg-brand); color: var(--flot-green-900); }
+    .card-explanation .card-meta-tag { color: var(--color-bg-brand); }
+
+    .card-result { background: #D8EADF; border: 1px solid #235F44; color: #142B20; }
+    .card-result .card-meta-tag { color: #235F44; }
+
+    /* =======================================================
+       14. 최종 웹디자인 (FINAL RESPONSIVE WEB TEMPLATE)
+       ======================================================= */
+    .final-web-showcase {
+      background: #FFFFFF;
+      border-radius: 24px;
+      border: 1px solid #E5E7EB;
+      overflow: hidden;
+      margin-top: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .web-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 36px;
+      background: #FAF7F2;
+      border-bottom: 1px solid #EFE8DF;
+    }
+
+    .web-brand {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1E3D2E;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .web-hero {
+      padding: 64px 48px;
+      background: linear-gradient(135deg, #FAF7F2 0%, #EBF4F0 100%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .web-hero h2 {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      color: #12281D;
+      font-weight: 600;
+    }
+
+    .web-hero p {
+      font-size: 1.05rem;
+      color: #4B5563;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 960px) {
+      .getting-started-grid, .cards-demo-grid, .shadow-grid {
+        grid-template-columns: 1fr;
+      }
+      .swatches-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .radius-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .button-table, .badge-variants-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .control-sizing-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .board-frame {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 & 프레젠테이션 컨트롤 -->
+  <div class="top-toolbar">
+    <span style="color: #94A3B8; font-size: 0.85rem; font-weight: 600;">🌿 Flottelier Design System</span>
+    <select id="board-jump" onchange="document.getElementById(this.value).scrollIntoView({behavior: 'smooth'})">
+      <option value="b1">1. 표지 (Cover)</option>
+      <option value="b2">2. Getting Started</option>
+      <option value="b3">3. Foundations: Colors</option>
+      <option value="b4">4. Foundations: Typography</option>
+      <option value="b5">5. Foundations: Spacing & Sizing</option>
+      <option value="b6">6. Foundations: Radius & Effects</option>
+      <option value="b7">7. Components: Button (24 Var)</option>
+      <option value="b8">8. Components: Badge (10 Var)</option>
+      <option value="b9">9. Components: Progress (10 Var)</option>
+      <option value="b10">10. Components: Question Number (12 Var)</option>
+      <option value="b11">11. Components: Quiz Option (8 States)</option>
+      <option value="b12">12. Components: Timer (3 States)</option>
+      <option value="b13">13. Components: Card (4 Types)</option>
+      <option value="b14">14. 최종 웹디자인 (Final Web Showcase)</option>
+    </select>
+  </div>
+
+  <div class="boards-wrapper">
+
+    <!-- 1. 표지 (COVER) -->
+    <section class="board-frame board-cover" id="b1">
+      <div class="cover-badge">COMMUNITY UI KIT • VERSION 1.0</div>
+      <h1 class="cover-title">
+        FLOTTELIER
+        <span>디자인 구성요소 제작 시스템</span>
+      </h1>
+      <p class="cover-desc">시간의 결을 품은 에코-리추얼 웹 경험을 위한 종합 디자인 시스템</p>
+      <p class="cover-tags">Foundations • Components • Ritual States • Responsive Templates</p>
+      <div class="cover-divider"></div>
+      <p class="cover-specs">Figma Variables • Auto Layout • Light / Dark • Web Responsive</p>
+    </section>
+
+    <!-- 2. GETTING STARTED -->
+    <section class="board-frame" id="b2">
+      <div class="board-header">
+        <h2 class="board-title">Getting Started</h2>
+        <p class="board-subtitle">토큰을 먼저 선택하고, 컴포넌트 인스턴스를 조합한 뒤, 플로뜰리에 에코-리추얼 패턴과 반응형 템플릿으로 화면을 완성합니다.</p>
+      </div>
+      <div class="getting-started-grid">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h3 class="step-title">Foundations 선택</h3>
+          <p class="step-desc">컬러 · 타이포 · 간격 · 라운드 토큰을 먼저 선택합니다. 화면 요소에는 플로뜰리에 의미 기반 시맨틱 토큰을 사용합니다.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h3 class="step-title">Components 조합</h3>
+          <p class="step-desc">Button · Badge · Card · Option 컴포넌트를 인스턴스로 배치하고 Variants로 상태(Default, Hover, Active, Disabled)를 전환합니다.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h3 class="step-title">Templates 완성</h3>
+          <p class="step-desc">안심 큐레이션 홈 · 소창 정련 가이드 · 제품 상세 · 리추얼 카드 패턴을 Desktop · Tablet · Mobile에 일관되게 적용합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOUNDATIONS: COLORS -->
+    <section class="board-frame" id="b3">
+      <div class="board-header">
+        <h2 class="board-title">Colors</h2>
+        <p class="board-subtitle">Primitives는 플로뜰리에 원시 팔레트이고, Semantic Color는 실제 UI 역할을 나타냅니다. 컴포넌트에는 Semantic Color만 사용합니다.</p>
+      </div>
+
+      <div class="color-section-title">Primitives • Value</div>
+      <div class="swatches-grid">
+        <div class="swatch-item" style="background:#FFF; color:#111; border-color:#DDD;">
+          <span class="swatch-name">white/1000</span>
+          <span class="swatch-var">var(--flot-white-1000)</span>
+        </div>
+        <div class="swatch-item" style="background:#121816; color:#FFF;">
+          <span class="swatch-name">black/1000</span>
+          <span class="swatch-var">var(--flot-black-1000)</span>
+        </div>
+        <div class="swatch-item" style="background:#EBF4F0; color:#1E3D2E;">
+          <span class="swatch-name">green/50</span>
+          <span class="swatch-var">var(--flot-green-50)</span>
+        </div>
+        <div class="swatch-item" style="background:#D3E8DF; color:#1E3D2E;">
+          <span class="swatch-name">green/100</span>
+          <span class="swatch-var">var(--flot-green-100)</span>
+        </div>
+        <div class="swatch-item" style="background:#2E5A44; color:#FFF;">
+          <span class="swatch-name">green/500 (Brand)</span>
+          <span class="swatch-var">var(--flot-green-500)</span>
+        </div>
+        <div class="swatch-item" style="background:#1E3D2E; color:#FFF;">
+          <span class="swatch-name">green/700</span>
+          <span class="swatch-var">var(--flot-green-700)</span>
+        </div>
+        <div class="swatch-item" style="background:#0D1C15; color:#FFF;">
+          <span class="swatch-name">green/900</span>
+          <span class="swatch-var">var(--flot-green-900)</span>
+        </div>
+        <div class="swatch-item" style="background:#FAF7F2; color:#4A3528; border-color:#DDD;">
+          <span class="swatch-name">ecru/100 (Cotton)</span>
+          <span class="swatch-var">var(--flot-ecru-100)</span>
+        </div>
+        <div class="swatch-item" style="background:#6B4E3D; color:#FFF;">
+          <span class="swatch-name">brown/500 (Earth)</span>
+          <span class="swatch-var">var(--flot-brown-500)</span>
+        </div>
+        <div class="swatch-item" style="background:#4A3528; color:#FFF;">
+          <span class="swatch-name">brown/700</span>
+          <span class="swatch-var">var(--flot-brown-700)</span>
+        </div>
+        <div class="swatch-item" style="background:#FCE8E4; color:#BF5E4C;">
+          <span class="swatch-name">petal/100</span>
+          <span class="swatch-var">var(--flot-petal-100)</span>
+        </div>
+        <div class="swatch-item" style="background:#E28878; color:#FFF;">
+          <span class="swatch-name">petal/500 (Flora)</span>
+          <span class="swatch-var">var(--flot-petal-500)</span>
+        </div>
+        <div class="swatch-item" style="background:#D8EADF; color:#235F44;">
+          <span class="swatch-name">sage/100</span>
+          <span class="swatch-var">var(--flot-sage-100)</span>
+        </div>
+        <div class="swatch-item" style="background:#3E8A68; color:#FFF;">
+          <span class="swatch-name">sage/500</span>
+          <span class="swatch-var">var(--flot-sage-500)</span>
+        </div>
+        <div class="swatch-item" style="background:#FEF3C7; color:#B45309;">
+          <span class="swatch-name">orange/100</span>
+          <span class="swatch-var">var(--flot-orange-100)</span>
+        </div>
+        <div class="swatch-item" style="background:#D97706; color:#FFF;">
+          <span class="swatch-name">orange/500</span>
+          <span class="swatch-var">var(--flot-orange-500)</span>
+        </div>
+        <div class="swatch-item" style="background:#B45309; color:#FFF;">
+          <span class="swatch-name">orange/700</span>
+          <span class="swatch-var">var(--flot-orange-700)</span>
+        </div>
+        <div class="swatch-item" style="background:#FEE2E2; color:#B91C1C;">
+          <span class="swatch-name">red/100</span>
+          <span class="swatch-var">var(--flot-red-100)</span>
+        </div>
+        <div class="swatch-item" style="background:#DC2626; color:#FFF;">
+          <span class="swatch-name">red/500</span>
+          <span class="swatch-var">var(--flot-red-500)</span>
+        </div>
+        <div class="swatch-item" style="background:#B91C1C; color:#FFF;">
+          <span class="swatch-name">red/700</span>
+          <span class="swatch-var">var(--flot-red-700)</span>
+        </div>
+        <div class="swatch-item" style="background:#F9FAFB; color:#111; border-color:#DDD;">
+          <span class="swatch-name">gray/50</span>
+          <span class="swatch-var">var(--flot-gray-50)</span>
+        </div>
+        <div class="swatch-item" style="background:#E5E7EB; color:#111;">
+          <span class="swatch-name">gray/200</span>
+          <span class="swatch-var">var(--flot-gray-200)</span>
+        </div>
+        <div class="swatch-item" style="background:#6B7280; color:#FFF;">
+          <span class="swatch-name">gray/500</span>
+          <span class="swatch-var">var(--flot-gray-500)</span>
+        </div>
+        <div class="swatch-item" style="background:#374151; color:#FFF;">
+          <span class="swatch-name">gray/700</span>
+          <span class="swatch-var">var(--flot-gray-700)</span>
+        </div>
+        <div class="swatch-item" style="background:#111827; color:#FFF;">
+          <span class="swatch-name">gray/900</span>
+          <span class="swatch-var">var(--flot-gray-900)</span>
+        </div>
+      </div>
+
+      <div class="color-section-title">Semantic Color • Light / Dark</div>
+      <div class="swatches-grid">
+        <div class="swatch-item" style="background:#F8FAF9; color:#111; border-color:#DDD;">
+          <span class="swatch-name">color/bg/canvas</span>
+          <span class="swatch-var">var(--color-bg-canvas)</span>
+        </div>
+        <div class="swatch-item" style="background:#FFF; color:#111; border-color:#DDD;">
+          <span class="swatch-name">color/bg/surface</span>
+          <span class="swatch-var">var(--color-bg-surface)</span>
+        </div>
+        <div class="swatch-item" style="background:#F0F5F2; color:#1E3D2E; border-color:#DDD;">
+          <span class="swatch-name">color/bg/subtle</span>
+          <span class="swatch-var">var(--color-bg-subtle)</span>
+        </div>
+        <div class="swatch-item" style="background:#2E5A44; color:#FFF;">
+          <span class="swatch-name">color/bg/brand</span>
+          <span class="swatch-var">var(--color-bg-brand)</span>
+        </div>
+        <div class="swatch-item" style="background:#1E3D2E; color:#FFF;">
+          <span class="swatch-name">color/bg/brand-hover</span>
+          <span class="swatch-var">var(--color-bg-brand-hover)</span>
+        </div>
+        <div class="swatch-item" style="background:#111827; color:#FFF;">
+          <span class="swatch-name">color/bg/inverse</span>
+          <span class="swatch-var">var(--color-bg-inverse)</span>
+        </div>
+        <div class="swatch-item" style="background:#E5E7EB; color:#111;">
+          <span class="swatch-name">color/border/default</span>
+          <span class="swatch-var">var(--color-border-default)</span>
+        </div>
+        <div class="swatch-item" style="background:#6B7280; color:#FFF;">
+          <span class="swatch-name">color/border/strong</span>
+          <span class="swatch-var">var(--color-border-strong)</span>
+        </div>
+        <div class="swatch-item" style="background:#2E5A44; color:#FFF;">
+          <span class="swatch-name">color/border/brand</span>
+          <span class="swatch-var">var(--color-border-brand)</span>
+        </div>
+        <div class="swatch-item" style="background:#1E3D2E; color:#FFF;">
+          <span class="swatch-name">color/border/focus</span>
+          <span class="swatch-var">var(--color-border-focus)</span>
+        </div>
+        <div class="swatch-item" style="background:#111827; color:#FFF;">
+          <span class="swatch-name">color/text/primary</span>
+          <span class="swatch-var">var(--color-text-primary)</span>
+        </div>
+        <div class="swatch-item" style="background:#374151; color:#FFF;">
+          <span class="swatch-name">color/text/secondary</span>
+          <span class="swatch-var">var(--color-text-secondary)</span>
+        </div>
+        <div class="swatch-item" style="background:#6B7280; color:#FFF;">
+          <span class="swatch-name">color/text/muted</span>
+          <span class="swatch-var">var(--color-text-muted)</span>
+        </div>
+        <div class="swatch-item" style="background:#2E5A44; color:#FFF;">
+          <span class="swatch-name">color/text/brand</span>
+          <span class="swatch-var">var(--color-text-brand)</span>
+        </div>
+        <div class="swatch-item" style="background:#FFF; color:#111; border-color:#DDD;">
+          <span class="swatch-name">color/text/on-brand</span>
+          <span class="swatch-var">var(--color-text-on-brand)</span>
+        </div>
+        <div class="swatch-item" style="background:#1E3D2E; color:#FFF;">
+          <span class="swatch-name">color/text/success</span>
+          <span class="swatch-var">var(--color-text-success)</span>
+        </div>
+        <div class="swatch-item" style="background:#B45309; color:#FFF;">
+          <span class="swatch-name">color/text/warning</span>
+          <span class="swatch-var">var(--color-text-warning)</span>
+        </div>
+        <div class="swatch-item" style="background:#B91C1C; color:#FFF;">
+          <span class="swatch-name">color/text/danger</span>
+          <span class="swatch-var">var(--color-text-danger)</span>
+        </div>
+        <div class="swatch-item" style="background:#374151; color:#FFF;">
+          <span class="swatch-name">color/icon/default</span>
+          <span class="swatch-var">var(--color-icon-default)</span>
+        </div>
+        <div class="swatch-item" style="background:#D8EADF; color:#1E3D2E;">
+          <span class="swatch-name">color/bg/success</span>
+          <span class="swatch-var">var(--color-bg-success)</span>
+        </div>
+        <div class="swatch-item" style="background:#FEF3C7; color:#B45309;">
+          <span class="swatch-name">color/bg/warning</span>
+          <span class="swatch-var">var(--color-bg-warning)</span>
+        </div>
+        <div class="swatch-item" style="background:#FEE2E2; color:#B91C1C;">
+          <span class="swatch-name">color/bg/danger</span>
+          <span class="swatch-var">var(--color-bg-danger)</span>
+        </div>
+        <div class="swatch-item" style="background:#EBF4F0; color:#1E3D2E;">
+          <span class="swatch-name">color/bg/selected</span>
+          <span class="swatch-var">var(--color-bg-selected)</span>
+        </div>
+        <div class="swatch-item" style="background:#FAF3E8; color:#853805;">
+          <span class="swatch-name">color/bg/review</span>
+          <span class="swatch-var">var(--color-bg-review)</span>
+        </div>
+        <div class="swatch-item" style="background:#E5E7EB; color:#6B7280;">
+          <span class="swatch-name">color/bg/disabled</span>
+          <span class="swatch-var">var(--color-bg-disabled)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FOUNDATIONS: TYPOGRAPHY -->
+    <section class="board-frame" id="b4">
+      <div class="board-header">
+        <h2 class="board-title">Typography</h2>
+        <p class="board-subtitle">한국어 가독성과 에코-리추얼 감성을 고려한 Noto Sans KR 및 세리프 계층입니다. 화면 목적에 맞는 스타일을 선택하고 임의 크기 사용을 피합니다.</p>
+      </div>
+
+      <div class="typo-list">
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 48px; line-height: 60px; font-weight: 700;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Display/Large • Noto Sans KR Bold • 48px • 60px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 36px; line-height: 48px; font-weight: 700;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Heading/1 • Noto Sans KR Bold • 36px • 48px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 28px; line-height: 40px; font-weight: 700;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Heading/2 • Noto Sans KR Bold • 28px • 40px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 22px; line-height: 32px; font-weight: 700;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Heading/3 • Noto Sans KR Bold • 22px • 32px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 20px; line-height: 28px; font-weight: 700;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Title/Large • Noto Sans KR Bold • 20px • 28px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 18px; line-height: 26px; font-weight: 500;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Title/Medium • Noto Sans KR Medium • 18px • 26px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 16px; line-height: 24px; font-weight: 400;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Body/Large • Noto Sans KR Regular • 16px • 24px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 14px; line-height: 22px; font-weight: 400;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Body/Medium • Noto Sans KR Regular • 14px • 22px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 13px; line-height: 20px; font-weight: 400;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Body/Small • Noto Sans KR Regular • 13px • 20px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 14px; line-height: 20px; font-weight: 500;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Label/Large • Noto Sans KR Medium • 14px • 20px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 12px; line-height: 18px; font-weight: 500;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Label/Medium • Noto Sans KR Medium • 12px • 18px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 11px; line-height: 16px; font-weight: 400;">시간의 결을 품은 나만의 에코 리추얼.</div>
+          <div class="typo-meta">Flottelier/Typography/Caption • Noto Sans KR Regular • 11px • 16px</div>
+        </div>
+        <div class="typo-row">
+          <div class="typo-sample" style="font-size: 20px; line-height: 28px; font-weight: 700; font-family: var(--font-en);">00:24:36</div>
+          <div class="typo-meta">Flottelier/Typography/Timer • Noto Sans KR Bold • 20px • 28px</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOUNDATIONS: SPACING & SIZING -->
+    <section class="board-frame" id="b5">
+      <div class="board-header">
+        <h2 class="board-title">Spacing & Sizing</h2>
+        <p class="board-subtitle">8px 기반 간격과 공통 컨트롤 높이를 사용해 화면 밀도와 터치 영역을 일관되게 유지합니다.</p>
+      </div>
+
+      <div class="color-section-title">Spacing scale</div>
+      <div class="spacing-scale-list">
+        <div class="spacing-row"><div class="spacing-bar" style="width:0px;"></div> spacing/0 • 0px • var(--spacing-0)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:4px;"></div> spacing/4 • 4px • var(--spacing-4)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:8px;"></div> spacing/8 • 8px • var(--spacing-8)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:12px;"></div> spacing/12 • 12px • var(--spacing-12)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:16px;"></div> spacing/16 • 16px • var(--spacing-16)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:20px;"></div> spacing/20 • 20px • var(--spacing-20)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:24px;"></div> spacing/24 • 24px • var(--spacing-24)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:32px;"></div> spacing/32 • 32px • var(--spacing-32)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:40px;"></div> spacing/40 • 40px • var(--spacing-40)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:48px;"></div> spacing/48 • 48px • var(--spacing-48)</div>
+        <div class="spacing-row"><div class="spacing-bar" style="width:64px;"></div> spacing/64 • 64px • var(--spacing-64)</div>
+      </div>
+
+      <div class="color-section-title">Control & touch size</div>
+      <div class="control-sizing-grid">
+        <div class="size-box">
+          <div class="control-sample" style="height: 32px;"></div>
+          <span class="size-label">size/control/small • 32px</span>
+        </div>
+        <div class="size-box">
+          <div class="control-sample" style="height: 40px;"></div>
+          <span class="size-label">size/control/medium • 40px</span>
+        </div>
+        <div class="size-box">
+          <div class="control-sample" style="height: 48px;"></div>
+          <span class="size-label">size/control/large • 48px</span>
+        </div>
+        <div class="size-box">
+          <div class="control-sample" style="height: 44px; background: #E28878;"></div>
+          <span class="size-label">size/touch/minimum • 44px</span>
+        </div>
+      </div>
+
+      <div class="color-section-title">Component metrics</div>
+      <div class="control-sizing-grid" style="grid-template-columns: repeat(5, 1fr);">
+        <div class="size-box">
+          <div style="width: 80%; height: 1px; background: #2E5A44;"></div>
+          <span class="size-label">stroke/1 • 1px</span>
+        </div>
+        <div class="size-box">
+          <div style="width: 80%; height: 2px; background: #2E5A44;"></div>
+          <span class="size-label">stroke/2 • 2px</span>
+        </div>
+        <div class="size-box">
+          <div style="width: 70%; height: 24px; background: #2E5A44; border-radius: 999px;"></div>
+          <span class="size-label">size/badge/small • 24px</span>
+        </div>
+        <div class="size-box">
+          <div style="width: 80%; height: 12px; background: #2E5A44; border-radius: 999px;"></div>
+          <span class="size-label">size/progress/track • 12px</span>
+        </div>
+        <div class="size-box">
+          <div style="width: 70%; height: 64px; background: #2E5A44; border-radius: 12px;"></div>
+          <span class="size-label">size/option/minimum • 64px</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOUNDATIONS: RADIUS & EFFECTS -->
+    <section class="board-frame" id="b6">
+      <div class="board-header">
+        <h2 class="board-title">Radius & Effects</h2>
+        <p class="board-subtitle">카드 · 선택지 · 버튼의 모서리와 깊이 표현을 공통 변수와 Effect Style로 관리합니다.</p>
+      </div>
+
+      <div class="color-section-title">Radius scale</div>
+      <div class="radius-grid">
+        <div class="radius-card">
+          <div class="radius-shape" style="border-radius: 0px;"></div>
+          <span class="size-label">radius/0 • 0px</span>
+        </div>
+        <div class="radius-card">
+          <div class="radius-shape" style="border-radius: 4px;"></div>
+          <span class="size-label">radius/4 • 4px</span>
+        </div>
+        <div class="radius-card">
+          <div class="radius-shape" style="border-radius: 8px;"></div>
+          <span class="size-label">radius/8 • 8px</span>
+        </div>
+        <div class="radius-card">
+          <div class="radius-shape" style="border-radius: 12px;"></div>
+          <span class="size-label">radius/12 • 12px</span>
+        </div>
+        <div class="radius-card">
+          <div class="radius-shape" style="border-radius: 16px;"></div>
+          <span class="size-label">radius/16 • 16px</span>
+        </div>
+        <div class="radius-card">
+          <div class="radius-shape" style="border-radius: 24px;"></div>
+          <span class="size-label">radius/24 • 24px</span>
+        </div>
+        <div class="radius-card">
+          <div class="radius-shape" style="border-radius: 999px;"></div>
+          <span class="size-label">radius/full • pill</span>
+        </div>
+      </div>
+
+      <div class="color-section-title">Shadow styles</div>
+      <div class="shadow-grid">
+        <div class="shadow-card-item" style="box-shadow: var(--shadow-card);">
+          <span style="font-weight: 700; color: #111;">Flottelier/Shadow/Card</span>
+          <span style="font-size: 0.8rem; color: #6B7280;">y 2 • blur 8 • opacity 8%</span>
+        </div>
+        <div class="shadow-card-item" style="box-shadow: var(--shadow-floating);">
+          <span style="font-weight: 700; color: #111;">Flottelier/Shadow/Floating</span>
+          <span style="font-size: 0.8rem; color: #6B7280;">y 8 • blur 24 • opacity 12%</span>
+        </div>
+        <div class="shadow-card-item" style="box-shadow: var(--shadow-overlay);">
+          <span style="font-weight: 700; color: #111;">Flottelier/Shadow/Overlay</span>
+          <span style="font-size: 0.8rem; color: #6B7280;">y 16 • blur 40 • opacity 16%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COMPONENTS: BUTTON (24 Variants) -->
+    <section class="board-frame" id="b7">
+      <div class="board-header">
+        <h2 class="board-title">Button</h2>
+        <p class="board-subtitle">주요 행동을 실행하는 컨트롤입니다. Size 2종 × Style 3종 × State 4종으로 총 24개 Variants를 제공합니다.</p>
+        <p class="board-meta">PROPERTY Label • VARIANTS Size / Style / State • ACCESSIBILITY Focus 2px, 최소 높이 40px</p>
+      </div>
+
+      <div class="button-table">
+        <!-- Large Primary -->
+        <button class="btn-sample btn-lg btn-primary-default">버튼</button>
+        <button class="btn-sample btn-lg btn-primary-hover">버튼</button>
+        <button class="btn-sample btn-lg btn-primary-active">버튼</button>
+        <button class="btn-sample btn-lg btn-primary-disabled" disabled>버튼</button>
+
+        <!-- Large Outline -->
+        <button class="btn-sample btn-lg btn-outline-default">버튼</button>
+        <button class="btn-sample btn-lg btn-outline-hover">버튼</button>
+        <button class="btn-sample btn-lg btn-outline-active">버튼</button>
+        <button class="btn-sample btn-lg btn-outline-disabled" disabled>버튼</button>
+
+        <!-- Large Danger -->
+        <button class="btn-sample btn-lg btn-danger-default">버튼</button>
+        <button class="btn-sample btn-lg btn-danger-hover">버튼</button>
+        <button class="btn-sample btn-lg btn-danger-active">버튼</button>
+        <button class="btn-sample btn-lg btn-danger-disabled" disabled>버튼</button>
+
+        <!-- Medium Primary -->
+        <button class="btn-sample btn-md btn-primary-default">버튼</button>
+        <button class="btn-sample btn-md btn-primary-hover">버튼</button>
+        <button class="btn-sample btn-md btn-primary-active">버튼</button>
+        <button class="btn-sample btn-md btn-primary-disabled" disabled>버튼</button>
+
+        <!-- Medium Outline -->
+        <button class="btn-sample btn-md btn-outline-default">버튼</button>
+        <button class="btn-sample btn-md btn-outline-hover">버튼</button>
+        <button class="btn-sample btn-md btn-outline-active">버튼</button>
+        <button class="btn-sample btn-md btn-outline-disabled" disabled>버튼</button>
+
+        <!-- Medium Danger -->
+        <button class="btn-sample btn-md btn-danger-default">버튼</button>
+        <button class="btn-sample btn-md btn-danger-hover">버튼</button>
+        <button class="btn-sample btn-md btn-danger-active">버튼</button>
+        <button class="btn-sample btn-md btn-danger-disabled" disabled>버튼</button>
+      </div>
+    </section>
+
+    <!-- 8. COMPONENTS: BADGE (10 Variants) -->
+    <section class="board-frame" id="b8">
+      <div class="board-header">
+        <h2 class="board-title">Badge</h2>
+        <p class="board-subtitle">리추얼 상태 · 정련 단계 · 친환경 안심 분류 정보를 짧게 표시합니다. Size 2종 × Tone 5종으로 총 10개 Variants를 제공합니다.</p>
+        <p class="board-meta">PROPERTY Label • VARIANTS Size / Tone • 짧은 명사형 문구 사용</p>
+      </div>
+
+      <div class="badge-variants-grid">
+        <span class="badge-sample badge-sm badge-default">상태</span>
+        <span class="badge-sample badge-sm badge-brand">상태</span>
+        <span class="badge-sample badge-sm badge-success">상태</span>
+        <span class="badge-sample badge-sm badge-warning">상태</span>
+        <span class="badge-sample badge-sm badge-danger">상태</span>
+
+        <span class="badge-sample badge-md badge-default">상태</span>
+        <span class="badge-sample badge-md badge-brand">상태</span>
+        <span class="badge-sample badge-md badge-success">상태</span>
+        <span class="badge-sample badge-md badge-warning">상태</span>
+        <span class="badge-sample badge-md badge-danger">상태</span>
+      </div>
+    </section>
+
+    <!-- 9. COMPONENTS: PROGRESS (10 Variants) -->
+    <section class="board-frame" id="b9">
+      <div class="board-header">
+        <h2 class="board-title">Progress</h2>
+        <p class="board-subtitle">에코-리추얼 진척도 및 소창 길들이기 단계를 표시합니다. Value 5단계 × Tone 2종으로 총 10개 Variants를 제공합니다.</p>
+        <p class="board-meta">VARIANTS Value / Tone • 단계 전환 시 값과 완료 톤을 함께 변경</p>
+      </div>
+
+      <div class="progress-table">
+        <!-- Brand Tone -->
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill-brand" style="width:0%;"></div></div>
+          <div class="progress-track"><div class="progress-fill-brand" style="width:25%;"></div></div>
+          <div class="progress-track"><div class="progress-fill-brand" style="width:50%;"></div></div>
+          <div class="progress-track"><div class="progress-fill-brand" style="width:75%;"></div></div>
+          <div class="progress-track"><div class="progress-fill-brand" style="width:100%;"></div></div>
+        </div>
+        <!-- Success Tone -->
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill-success" style="width:0%;"></div></div>
+          <div class="progress-track"><div class="progress-fill-success" style="width:25%;"></div></div>
+          <div class="progress-track"><div class="progress-fill-success" style="width:50%;"></div></div>
+          <div class="progress-track"><div class="progress-fill-success" style="width:75%;"></div></div>
+          <div class="progress-track"><div class="progress-fill-success" style="width:100%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. COMPONENTS: QUESTION NUMBER (12 Variants) -->
+    <section class="board-frame" id="b10">
+      <div class="board-header">
+        <h2 class="board-title">Question / Step Number</h2>
+        <p class="board-subtitle">단계 이동 · 응답 · 채점/정련 상태를 표시합니다. Size 2종 × State 6종으로 총 12개 Variants를 제공합니다.</p>
+        <p class="board-meta">PROPERTY Number • VARIANTS Size / State • 최소 40px 터치 영역 유지</p>
+      </div>
+
+      <div class="qnumber-grid">
+        <div class="qnumber-bubble qnum-sm qnum-default">1</div>
+        <div class="qnumber-bubble qnum-sm qnum-active">1</div>
+        <div class="qnumber-bubble qnum-sm qnum-selected">1</div>
+        <div class="qnumber-bubble qnum-sm qnum-success">1</div>
+        <div class="qnumber-bubble qnum-sm qnum-danger">1</div>
+        <div class="qnumber-bubble qnum-sm qnum-warning">1</div>
+
+        <div class="qnumber-bubble qnum-md qnum-default">1</div>
+        <div class="qnumber-bubble qnum-md qnum-active">1</div>
+        <div class="qnumber-bubble qnum-md qnum-selected">1</div>
+        <div class="qnumber-bubble qnum-md qnum-success">1</div>
+        <div class="qnumber-bubble qnum-md qnum-danger">1</div>
+        <div class="qnumber-bubble qnum-md qnum-warning">1</div>
+      </div>
+    </section>
+
+    <!-- 11. COMPONENTS: QUIZ / RITUAL OPTION (8 States) -->
+    <section class="board-frame" id="b11">
+      <div class="board-header">
+        <h2 class="board-title">Quiz / Selection Option</h2>
+        <p class="board-subtitle">안심 큐레이션 답안 선택, 채점, 복습 상태를 하나의 컴포넌트로 관리합니다.</p>
+        <p class="board-meta">8 states • Prefix/Label 편집 가능 • 최소 높이 64px • Focus 2px</p>
+      </div>
+
+      <div class="option-states-list">
+        <div class="option-item opt-default">
+          <div class="option-prefix">A</div>
+          <span>선택지 내용을 입력하세요 (Default)</span>
+        </div>
+        <div class="option-item opt-hover">
+          <div class="option-prefix">A</div>
+          <span>선택지 내용을 입력하세요 (Hover)</span>
+        </div>
+        <div class="option-item opt-focus">
+          <div class="option-prefix">A</div>
+          <span>선택지 내용을 입력하세요 (Focus)</span>
+        </div>
+        <div class="option-item opt-selected">
+          <div class="option-prefix">A</div>
+          <span>선택지 내용을 입력하세요 (Selected)</span>
+        </div>
+        <div class="option-item opt-success">
+          <div class="option-prefix">A</div>
+          <span>선택지 내용을 입력하세요 (Correct / Success)</span>
+        </div>
+        <div class="option-item opt-danger">
+          <div class="option-prefix">A</div>
+          <span>선택지 내용을 입력하세요 (Incorrect / Danger)</span>
+        </div>
+        <div class="option-item opt-disabled">
+          <div class="option-prefix">A</div>
+          <span>선택지 내용을 입력하세요 (Disabled)</span>
+        </div>
+        <div class="option-item opt-review">
+          <div class="option-prefix">A</div>
+          <span>선택지 내용을 입력하세요 (Review / Warning)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. COMPONENTS: TIMER (3 States) -->
+    <section class="board-frame" id="b12">
+      <div class="board-header">
+        <h2 class="board-title">Timer</h2>
+        <p class="board-subtitle">시험 제한시간 및 소창 정련/삶기 타이머 상태를 명확하게 전달합니다.</p>
+        <p class="board-meta">Default • Warning • Danger • Time 편집 가능</p>
+      </div>
+
+      <div class="timer-variants-row">
+        <div class="timer-box timer-default">00:24:36</div>
+        <div class="timer-box timer-warning">00:24:36</div>
+        <div class="timer-box timer-danger">00:24:36</div>
+      </div>
+    </section>
+
+    <!-- 13. COMPONENTS: CARD (4 Types) -->
+    <section class="board-frame" id="b13">
+      <div class="board-header">
+        <h2 class="board-title">Card</h2>
+        <p class="board-subtitle">대시보드 통계, 해설, 결과 정보를 일관된 표면 위에 구성합니다.</p>
+        <p class="board-meta">Base • Stat • Explanation • Result • Title/Body 편집 가능</p>
+      </div>
+
+      <div class="cards-demo-grid">
+        <div class="demo-card card-basic">
+          <span class="card-meta-tag">BASIC</span>
+          <h3>카드 제목</h3>
+          <p>학습 및 에코-리추얼 제품 정보를 입력하세요.</p>
+        </div>
+
+        <div class="demo-card card-stat">
+          <span class="card-meta-tag">STAT</span>
+          <h3>카드 제목</h3>
+          <p>학습 및 에코-리추얼 제품 정보를 입력하세요.</p>
+        </div>
+
+        <div class="demo-card card-explanation">
+          <span class="card-meta-tag">EXPLANATION</span>
+          <h3>카드 제목</h3>
+          <p>학습 및 에코-리추얼 제품 정보를 입력하세요.</p>
+        </div>
+
+        <div class="demo-card card-result">
+          <span class="card-meta-tag">RESULT</span>
+          <h3>카드 제목</h3>
+          <p>학습 및 에코-리추얼 제품 정보를 입력하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. 최종 웹디자인 (FINAL RESPONSIVE WEB TEMPLATE) -->
+    <section class="board-frame" id="b14">
+      <div class="board-header">
+        <h2 class="board-title">최종 웹디자인 (Final Web Template)</h2>
+        <p class="board-subtitle">플로뜰리에의 디자인 시스템 컴포넌트(Button, Badge, Card, Typography, Color Tokens)를 총체적으로 조합한 완성형 에코-리추얼 웹 템플릿입니다.</p>
+      </div>
+
+      <div class="final-web-showcase">
+        <nav class="web-navbar">
+          <div class="web-brand">
+            <span style="display:inline-block; width:10px; height:10px; background:#E28878; border-radius:50%;"></span>
+            Flottelier 플로뜰리에
+          </div>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <span class="badge-sample badge-sm badge-brand">100% 무형광 순면</span>
+            <button class="btn-sample btn-md btn-primary-default" style="width:auto;">안심 큐레이션</button>
+          </div>
+        </nav>
+
+        <div class="web-hero">
+          <span class="badge-sample badge-sm badge-success">THE ART OF SLOW RITUAL</span>
+          <h2>시간의 결을 품은<br>나만의 에코 리추얼</h2>
+          <p>빳빳했던 소창 수건이 당신의 손길과 시간에 맞춰 부드럽게 길들여지는 치유의 여정. 가짜 친환경(그린워싱) 없는 투명한 안심을 선물합니다.</p>
+          <div style="display:flex; gap:12px; margin-top:8px;">
+            <button class="btn-sample btn-lg btn-primary-default" style="width:auto;">소창 제품 보러가기 →</button>
+            <button class="btn-sample btn-lg btn-outline-default" style="width:auto;">정련 가이드북</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

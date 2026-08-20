@@ -1,0 +1,94 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: DESIGN COMPARISON
+    - heading "플로뜰리에 버튼 스타일 비교 분석" [level=1] [ref=e6]
+    - paragraph [ref=e7]: 기획안 텍스트에 기반한 [A안]과 사용자 취향(Love.md)을 반영한 [B안]의 시각적 차이를 비교합니다.
+  - generic [ref=e8]:
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - generic [ref=e11]: 🅰️ 기획안 기반 (기존 초안 스타일)
+        - heading "이든그라운드 딥그린 & 시스템 레드" [level=2] [ref=e12]
+        - paragraph [ref=e13]: 기획안에 적힌 ‘딥 그린’ 단어를 기계적으로 Primary로 매핑하고 표준 시스템 레드를 결합한 형태
+      - generic [ref=e14]:
+        - generic [ref=e15]: Button Variants Preview
+        - generic [ref=e16]:
+          - button "Primary Green" [ref=e17] [cursor=pointer]
+          - button "Outline Green" [ref=e18] [cursor=pointer]
+          - button "Danger Red" [ref=e19] [cursor=pointer]
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - generic [ref=e22]: ✕
+          - generic [ref=e23]:
+            - strong [ref=e24]: 원색 대비 과열
+            - text: ": 짙은 녹색과 강한 빨간색이 공존하여 클래식/감성적인 브랜드 무드가 퇴색됨."
+        - generic [ref=e25]:
+          - generic [ref=e26]: ✕
+          - generic [ref=e27]:
+            - strong [ref=e28]: mira 배경과의 충돌
+            - text: ": 파스텔톤 오라 배경 위에서 녹색 버튼이 너무 무겁고 투박하게 튐."
+        - generic [ref=e29]:
+          - generic [ref=e30]: ✕
+          - generic [ref=e31]:
+            - strong [ref=e32]: 기능적 UI 느낌
+            - text: ": 일반 관리자/소프트웨어 화면처럼 보여 스몰 럭셔리 감성이 부족함."
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]: 🅱️ Love.md 기반 (추천 에디토리얼 스타일)
+        - heading "딥 차콜 에코 블랙 & 웜 에크루 글래스" [level=2] [ref=e36]
+        - paragraph [ref=e37]: Here & Away와 Permanent Collection 스타일의 절제된 럭셔리 딥 차콜과 린넨 웜톤을 결합한 형태
+      - generic [ref=e38]:
+        - generic [ref=e39]: Button Variants Preview
+        - generic [ref=e40]:
+          - button "Primary Charcoal" [ref=e41] [cursor=pointer]
+          - button "Warm Ecru" [ref=e42] [cursor=pointer]
+          - button "Glass Outline" [ref=e43] [cursor=pointer]
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: ✓
+          - generic [ref=e47]:
+            - strong [ref=e48]: 완벽한 시각적 중심
+            - text: ": 딥 차콜(`#1A261E`)이 파스텔 오라 배경 위에서 가장 우아하고 명확한 가독성을 제공."
+        - generic [ref=e49]:
+          - generic [ref=e50]: ✓
+          - generic [ref=e51]:
+            - strong [ref=e52]: 감성적 일체감
+            - text: ": 소창 원단 고유의 웜 에크루와 투명 글래스 라인이 공기감 있는 프리미엄 무드를 연출."
+        - generic [ref=e53]:
+          - generic [ref=e54]: ✓
+          - generic [ref=e55]:
+            - strong [ref=e56]: Here & Away 타이포와 조화
+            - text: ": 굵은 에디토리얼 텍스트와 만나도 시선 분산 없이 절제된 세련미를 전달."
+  - generic [ref=e57]:
+    - heading "📊 항목별 상세 비교표" [level=3] [ref=e58]
+    - table [ref=e59]:
+      - rowgroup [ref=e60]:
+        - row [ref=e61]:
+          - columnheader "구분" [ref=e62]
+          - columnheader "🅰️ 기획안 기반 (초안)" [ref=e63]
+          - columnheader "🅱️ Love.md 기반 (추천 에디토리얼)" [ref=e64]
+      - rowgroup [ref=e65]:
+        - row [ref=e66]:
+          - cell "메인 컬러 (Primary)" [ref=e67]
+          - 'cell "딥 그라운드 그린 (`#2E5A44`)" [ref=e68]'
+          - cell [ref=e69]:
+            - strong [ref=e70]: "딥 차콜 에코 블랙 (`#1A261E`)"
+        - row [ref=e71]:
+          - cell "서브/액센트 (Secondary)" [ref=e72]
+          - 'cell "시스템 레드 (`#B91C1C`)" [ref=e73]'
+          - cell [ref=e74]:
+            - strong [ref=e75]: "웜 에크루 린넨 (`#F4EFE6`) / 소프트 골드"
+        - row [ref=e76]:
+          - cell "라인 스타일 (Outline)" [ref=e77]
+          - cell "1px 솔리드 그린 보더" [ref=e78]
+          - cell [ref=e79]:
+            - strong [ref=e80]: "1px 반투명 글래스모피즘 (`backdrop-filter`)"
+        - row [ref=e81]:
+          - cell "mira 배경 조화도" [ref=e82]
+          - cell "다소 무겁고 둔탁함" [ref=e83]
+          - cell [ref=e84]:
+            - strong [ref=e85]: 매우 우아하고 공기감(Airy) 있게 조화됨
+        - row [ref=e86]:
+          - cell "브랜드 인상" [ref=e87]
+          - cell "일반적인 친환경 공산품" [ref=e88]
+          - cell [ref=e89]:
+            - strong [ref=e90]: 하이엔드 라이프스타일 에코 공방

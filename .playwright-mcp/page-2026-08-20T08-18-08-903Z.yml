@@ -1,0 +1,99 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - link "Flottelier 플로뜰리에" [ref=f1e4] [cursor=pointer]:
+      - /url: "#"
+      - text: Flottelier
+      - generic [ref=f1e5]: 플로뜰리에
+    - navigation [ref=f1e6]:
+      - list [ref=f1e7]:
+        - listitem [ref=f1e8]:
+          - link "4 Rituals" [ref=f1e9] [cursor=pointer]:
+            - /url: "#rituals"
+        - listitem [ref=f1e10]:
+          - link "Craft Atelier" [ref=f1e11] [cursor=pointer]:
+            - /url: "#story"
+        - listitem [ref=f1e12]:
+          - link "Zero Proof" [ref=f1e13] [cursor=pointer]:
+            - /url: "#proof"
+        - listitem [ref=f1e14]:
+          - link "Collection" [ref=f1e15] [cursor=pointer]:
+            - /url: "#collection"
+  - generic [ref=f1e16]:
+    - generic [ref=f1e17]: Flottelier • The Art of Slow Ritual
+    - generic [ref=f1e18]:
+      - link "Morning Pure Cleansing, Atelier" [ref=f1e19] [cursor=pointer]:
+        - /url: "#ritual-1"
+      - link "Evening Bath & Spa Ritual, Forest" [ref=f1e20] [cursor=pointer]:
+        - /url: "#ritual-2"
+      - link "Soft Baby & Gentle Care, Earth" [ref=f1e21] [cursor=pointer]:
+        - /url: "#ritual-3"
+      - link "Mindful Sochang Boiling, Ground" [ref=f1e22] [cursor=pointer]:
+        - /url: "#ritual-4"
+      - link "Natural Ecru Cotton Towel, Living" [ref=f1e23] [cursor=pointer]:
+        - /url: "#ritual-5"
+    - generic:
+      - img "플로뜰리에 에코 리추얼"
+    - generic [ref=f1e24]:
+      - link "소창 컬렉션 보기 →" [ref=f1e25] [cursor=pointer]:
+        - /url: "#collection"
+      - link "공방 스토리 탐색" [ref=f1e26] [cursor=pointer]:
+        - /url: "#story"
+  - generic [ref=f1e28]:
+    - generic [ref=f1e29]:
+      - generic [ref=f1e30]: 🌿
+      - heading "100% 천연 순면 소창" [level=4] [ref=f1e31]
+      - paragraph [ref=f1e32]: 자연의 결을 온전히 담은 플로뜰리에 아틀리에
+    - generic [ref=f1e33]:
+      - generic [ref=f1e34]: THE CRAFT OF ATELIER
+      - heading "시간과 손길로 완성되는 나만의 반려(伴侶) 오브제" [level=2] [ref=f1e35]: 시간과 손길로 완성되는나만의 반려(伴侶) 오브제
+      - paragraph [ref=f1e36]: 플로뜰리에(Flottelier)는 식물의 신 Flora, 우리말 ‘뜰’, 그리고 예술 공방 ‘Atelier’가 만나 탄생했습니다. 처음에는 조금 빳빳했던 소창 수건이 매일 당신의 손길과 물을 만나며 서서히 부드러운 살결처럼 길들여집니다. 바쁜 일상 속 가사를 내면을 비우는 ‘마음챙김 명상’으로 승화시키는 새로운 슬로우 라이프를 제안합니다.
+      - link "완전 정련 공정 보기" [ref=f1e38] [cursor=pointer]:
+        - /url: "#proof"
+  - generic [ref=f1e39]:
+    - generic [ref=f1e40]:
+      - text: DAILY 4 RITUALS
+      - heading "삶을 가꾸는 네 가지 의식" [level=2] [ref=f1e41]
+    - generic [ref=f1e42]:
+      - generic [ref=f1e43]:
+        - generic [ref=f1e44]: "01"
+        - generic [ref=f1e45]:
+          - heading "아침 첫 세안" [level=3] [ref=f1e46]
+          - paragraph [ref=f1e47]: 먼지 없는 부드러운 순면으로 밤사이 지친 민감한 피부를 다정하게 깨웁니다.
+        - generic [ref=f1e48]: "#피부진정 #저자극"
+      - generic [ref=f1e49]:
+        - generic [ref=f1e50]: "02"
+        - generic [ref=f1e51]:
+          - heading "저녁 홈 스파" [level=3] [ref=f1e52]
+          - paragraph [ref=f1e53]: 하루의 긴장을 녹여내고 피부 결을 감싸주는 깊고 차분한 온기의 리추얼.
+        - generic [ref=f1e54]: "#홈스파 #체온보호"
+      - generic [ref=f1e55]:
+        - generic [ref=f1e56]: "03"
+        - generic [ref=f1e57]:
+          - heading "안심 육아 케어" [level=3] [ref=f1e58]
+          - paragraph [ref=f1e59]: 화학 성분 0%의 100% 무형광 소창으로 아기의 연약한 입가와 살결을 지킵니다.
+        - generic [ref=f1e60]: "#100%무형광 #무표백"
+      - generic [ref=f1e61]:
+        - generic [ref=f1e62]: "04"
+        - generic [ref=f1e63]:
+          - heading "주말 가사 명상" [level=3] [ref=f1e64]
+          - paragraph [ref=f1e65]: 보글보글 끓어오르는 솥에서 소창을 삶고 햇살 아래 털어 널며 마음을 정돈합니다.
+        - generic [ref=f1e66]: "#가사명상 #아보하"
+  - generic [ref=f1e68]:
+    - generic [ref=f1e69]:
+      - generic [ref=f1e70]: 0.0%
+      - heading "형광증백제 / 화학 잔류물" [level=4] [ref=f1e71]
+      - paragraph [ref=f1e72]: 국가 공인 시험 기관의 100% 무형광 검증을 완료하여 피부 트러블을 원천 차단합니다.
+    - generic [ref=f1e73]:
+      - generic [ref=f1e74]: 2.8x
+      - heading "압도적인 건조 속도" [level=4] [ref=f1e75]
+      - paragraph [ref=f1e76]: 일반 루프 타올 대비 2.8배 빠른 건조로 세균 증식과 시큼한 냄새를 방지합니다.
+    - generic [ref=f1e77]:
+      - generic [ref=f1e78]: 100%
+      - heading "완전 정련 배송 서비스" [level=4] [ref=f1e79]
+      - paragraph [ref=f1e80]: 번거로운 3번의 초기 삶기 과정을 거쳐 즉시 부드럽게 사용할 수 있도록 배송합니다.
+  - contentinfo [ref=f1e81]:
+    - generic [ref=f1e82]:
+      - generic [ref=f1e83]:
+        - generic [ref=f1e84]: FLOTTELIER • EDEN GROUND
+        - paragraph [ref=f1e85]: 모기업 이든그라운드의 정직한 대지 위에 피어난 공방의 예술. 자연 고유의 결을 지키는 슬로우 라이프스타일 큐레이션.
+      - paragraph [ref=f1e87]: © 2026 FLOTTELIER. All rights reserved. 자원 순환 루프(Recall Service) 참여 안내

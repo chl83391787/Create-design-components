@@ -1,0 +1,413 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]: 🌿 Flottelier Design System
+    - combobox [ref=e4] [cursor=pointer]:
+      - option "1. 표지 (Cover)" [selected]
+      - option "2. Getting Started"
+      - 'option "3. Foundations: Colors"'
+      - 'option "4. Foundations: Typography"'
+      - 'option "5. Foundations: Spacing & Sizing"'
+      - 'option "6. Foundations: Radius & Effects"'
+      - 'option "7. Components: Button (3번 Permanent Collection 24종)"'
+      - 'option "8. Components: Badge (10종)"'
+      - 'option "9. Components: Progress (10종)"'
+      - 'option "10. Components: Question Number (12종)"'
+      - 'option "11. Components: Quiz Option (8종)"'
+      - 'option "12. Components: Timer (3종)"'
+      - 'option "13. Components: Card (4종)"'
+      - option "14. 최종 완성형 웹디자인 (Here & Away 히어로 쇼케이스)"
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]: COMMUNITY UI KIT • VERSION 1.0
+      - heading "FLOTTELIER 디자인 구성요소 제작 시스템" [level=1] [ref=e8]:
+        - text: FLOTTELIER
+        - generic [ref=e9]: 디자인 구성요소 제작 시스템
+      - paragraph [ref=e10]: 시간의 결을 품은 에코-리추얼 웹 경험을 위한 종합 디자인 시스템
+      - paragraph [ref=e11]: Foundations • Components • Ritual States • Responsive Templates
+      - paragraph [ref=e13]: Figma Variables • Auto Layout • Light / Dark • Web Responsive
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - heading "Getting Started" [level=2] [ref=e16]
+        - paragraph [ref=e17]: 토큰을 먼저 선택하고, 컴포넌트 인스턴스를 조합한 뒤, 플로뜰리에 에코-리추얼 패턴과 반응형 템플릿으로 화면을 완성합니다.
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - generic [ref=e20]: "01"
+          - heading "Foundations 선택" [level=3] [ref=e21]
+          - paragraph [ref=e22]: 컬러 · 타이포 · 간격 · 라운드 토큰을 먼저 선택합니다. 화면 요소에는 플로뜰리에 의미 기반 시맨틱 토큰을 사용합니다.
+        - generic [ref=e23]:
+          - generic [ref=e24]: "02"
+          - heading "Components 조합" [level=3] [ref=e25]
+          - paragraph [ref=e26]: Button · Badge · Card · Option 컴포넌트를 인스턴스로 배치하고 3번 Permanent Collection 기반 Variants로 상태를 전환합니다.
+        - generic [ref=e27]:
+          - generic [ref=e28]: "03"
+          - heading "Templates 완성" [level=3] [ref=e29]
+          - paragraph [ref=e30]: Here & Away 스타일 히어로 · 4대 일상 리추얼 · 100% 무형광 안심 데이터 화면을 Desktop · Tablet · Mobile에 일관되게 적용합니다.
+    - generic [ref=e31]:
+      - generic [ref=e32]:
+        - heading "Colors" [level=2] [ref=e33]
+        - paragraph [ref=e34]: Primitives는 플로뜰리에 원시 팔레트이고, Semantic Color는 실제 UI 역할을 나타냅니다. 컴포넌트에는 Semantic Color만 사용합니다.
+      - generic [ref=e35]: Primitives • Value
+      - generic [ref=e36]:
+        - generic [ref=e37]:
+          - generic [ref=e38]: white/1000
+          - generic [ref=e39]: var(--flot-white-1000)
+        - generic [ref=e40]:
+          - generic [ref=e41]: black/1000
+          - generic [ref=e42]: var(--flot-black-1000)
+        - generic [ref=e43]:
+          - generic [ref=e44]: earth/black (Pri)
+          - generic [ref=e45]: var(--flot-earth-black)
+        - generic [ref=e46]:
+          - generic [ref=e47]: linen/warm (Ecru)
+          - generic [ref=e48]: var(--flot-linen-warm)
+        - generic [ref=e49]:
+          - generic [ref=e50]: green/500 (Ground)
+          - generic [ref=e51]: var(--flot-green-500)
+        - generic [ref=e52]:
+          - generic [ref=e53]: green/700
+          - generic [ref=e54]: var(--flot-green-700)
+        - generic [ref=e55]:
+          - generic [ref=e56]: aura/lilac
+          - generic [ref=e57]: var(--flot-aura-lilac)
+        - generic [ref=e58]:
+          - generic [ref=e59]: aura/mint
+          - generic [ref=e60]: var(--flot-aura-mint)
+        - generic [ref=e61]:
+          - generic [ref=e62]: aura/peach
+          - generic [ref=e63]: var(--flot-aura-peach)
+        - generic [ref=e64]:
+          - generic [ref=e65]: aura/sage
+          - generic [ref=e66]: var(--flot-aura-sage)
+        - generic [ref=e67]:
+          - generic [ref=e68]: gold/sand
+          - generic [ref=e69]: var(--flot-gold-sand)
+        - generic [ref=e70]:
+          - generic [ref=e71]: petal/rose
+          - generic [ref=e72]: var(--flot-terracotta-petal)
+        - generic [ref=e73]:
+          - generic [ref=e74]: brown/500
+          - generic [ref=e75]: var(--flot-brown-500)
+        - generic [ref=e76]:
+          - generic [ref=e77]: orange/100
+          - generic [ref=e78]: var(--flot-orange-100)
+        - generic [ref=e79]:
+          - generic [ref=e80]: orange/500
+          - generic [ref=e81]: var(--flot-orange-500)
+        - generic [ref=e82]:
+          - generic [ref=e83]: red/100
+          - generic [ref=e84]: var(--flot-red-100)
+        - generic [ref=e85]:
+          - generic [ref=e86]: red/500
+          - generic [ref=e87]: var(--flot-red-500)
+        - generic [ref=e88]:
+          - generic [ref=e89]: gray/50
+          - generic [ref=e90]: var(--flot-gray-50)
+        - generic [ref=e91]:
+          - generic [ref=e92]: gray/200
+          - generic [ref=e93]: var(--flot-gray-200)
+        - generic [ref=e94]:
+          - generic [ref=e95]: gray/900
+          - generic [ref=e96]: var(--flot-gray-900)
+      - generic [ref=e97]: Semantic Color • Light / Dark
+      - generic [ref=e98]:
+        - generic [ref=e99]:
+          - generic [ref=e100]: color/bg/canvas
+          - generic [ref=e101]: var(--color-bg-canvas)
+        - generic [ref=e102]:
+          - generic [ref=e103]: color/bg/surface
+          - generic [ref=e104]: var(--color-bg-surface)
+        - generic [ref=e105]:
+          - generic [ref=e106]: color/bg/subtle
+          - generic [ref=e107]: var(--color-bg-subtle)
+        - generic [ref=e108]:
+          - generic [ref=e109]: color/bg/brand
+          - generic [ref=e110]: var(--color-bg-brand)
+        - generic [ref=e111]:
+          - generic [ref=e112]: color/bg/brand-hover
+          - generic [ref=e113]: var(--color-bg-brand-hover)
+        - generic [ref=e114]:
+          - generic [ref=e115]: color/border/default
+          - generic [ref=e116]: var(--color-border-default)
+        - generic [ref=e117]:
+          - generic [ref=e118]: color/border/strong
+          - generic [ref=e119]: var(--color-border-strong)
+        - generic [ref=e120]:
+          - generic [ref=e121]: color/border/brand
+          - generic [ref=e122]: var(--color-border-brand)
+        - generic [ref=e123]:
+          - generic [ref=e124]: color/text/primary
+          - generic [ref=e125]: var(--color-text-primary)
+        - generic [ref=e126]:
+          - generic [ref=e127]: color/text/secondary
+          - generic [ref=e128]: var(--color-text-secondary)
+        - generic [ref=e129]:
+          - generic [ref=e130]: color/text/muted
+          - generic [ref=e131]: var(--color-text-muted)
+        - generic [ref=e132]:
+          - generic [ref=e133]: color/text/brand
+          - generic [ref=e134]: var(--color-text-brand)
+        - generic [ref=e135]:
+          - generic [ref=e136]: color/text/on-brand
+          - generic [ref=e137]: var(--color-text-on-brand)
+        - generic [ref=e138]:
+          - generic [ref=e139]: color/text/success
+          - generic [ref=e140]: var(--color-text-success)
+        - generic [ref=e141]:
+          - generic [ref=e142]: color/bg/success
+          - generic [ref=e143]: var(--color-bg-success)
+        - generic [ref=e144]:
+          - generic [ref=e145]: color/bg/warning
+          - generic [ref=e146]: var(--color-bg-warning)
+        - generic [ref=e147]:
+          - generic [ref=e148]: color/bg/danger
+          - generic [ref=e149]: var(--color-bg-danger)
+        - generic [ref=e150]:
+          - generic [ref=e151]: color/bg/selected
+          - generic [ref=e152]: var(--color-bg-selected)
+        - generic [ref=e153]:
+          - generic [ref=e154]: color/bg/review
+          - generic [ref=e155]: var(--color-bg-review)
+        - generic [ref=e156]:
+          - generic [ref=e157]: color/bg/disabled
+          - generic [ref=e158]: var(--color-bg-disabled)
+    - generic [ref=e159]:
+      - generic [ref=e160]:
+        - heading "Typography" [level=2] [ref=e161]
+        - paragraph [ref=e162]: 한국어 가독성과 에코-리추얼 감성을 결합한 Shippori Mincho & Noto Sans KR 활자 계층입니다.
+      - generic [ref=e163]:
+        - generic [ref=e164]:
+          - generic [ref=e165]: 시간의 결을 품은 나만의 에코 리추얼.
+          - generic [ref=e166]: Flottelier/Typography/Display/Large • Shippori Mincho Bold • 48px • 60px
+        - generic [ref=e167]:
+          - generic [ref=e168]: 시간의 결을 품은 나만의 에코 리추얼.
+          - generic [ref=e169]: Flottelier/Typography/Heading/1 • Shippori Mincho Bold • 36px • 48px
+        - generic [ref=e170]:
+          - generic [ref=e171]: 시간의 결을 품은 나만의 에코 리추얼.
+          - generic [ref=e172]: Flottelier/Typography/Heading/2 • Shippori Mincho Bold • 28px • 40px
+        - generic [ref=e173]:
+          - generic [ref=e174]: 시간의 결을 품은 나만의 에코 리추얼.
+          - generic [ref=e175]: Flottelier/Typography/Heading/3 • Noto Sans KR Bold • 22px • 32px
+        - generic [ref=e176]:
+          - generic [ref=e177]: 시간의 결을 품은 나만의 에코 리추얼.
+          - generic [ref=e178]: Flottelier/Typography/Title/Large • Noto Sans KR Bold • 20px • 28px
+        - generic [ref=e179]:
+          - generic [ref=e180]: 시간의 결을 품은 나만의 에코 리추얼.
+          - generic [ref=e181]: Flottelier/Typography/Body/Large • Noto Sans KR Regular • 16px • 24px
+        - generic [ref=e182]:
+          - generic [ref=e183]: 시간의 결을 품은 나만의 에코 리추얼.
+          - generic [ref=e184]: Flottelier/Typography/Body/Medium • Noto Sans KR Regular • 14px • 22px
+        - generic [ref=e185]:
+          - generic [ref=e186]: 00:24:36
+          - generic [ref=e187]: Flottelier/Typography/Timer • Shippori Mincho Bold • 20px • 28px
+    - generic [ref=e188]:
+      - generic [ref=e189]:
+        - heading "Spacing & Sizing" [level=2] [ref=e190]
+        - paragraph [ref=e191]: 8px 기반 간격과 공통 컨트롤 높이를 사용해 화면 밀도와 터치 영역을 일관되게 유지합니다.
+      - generic [ref=e192]: Spacing scale
+      - generic [ref=e193]:
+        - generic [ref=e194]: spacing/0 • 0px • var(--spacing-0)
+        - generic [ref=e195]: spacing/4 • 4px • var(--spacing-4)
+        - generic [ref=e197]: spacing/8 • 8px • var(--spacing-8)
+        - generic [ref=e199]: spacing/16 • 16px • var(--spacing-16)
+        - generic [ref=e201]: spacing/24 • 24px • var(--spacing-24)
+        - generic [ref=e203]: spacing/32 • 32px • var(--spacing-32)
+        - generic [ref=e205]: spacing/48 • 48px • var(--spacing-48)
+        - generic [ref=e207]: spacing/64 • 64px • var(--spacing-64)
+      - generic [ref=e209]: Control & touch size
+      - generic [ref=e210]:
+        - generic [ref=e211]: size/control/small • 32px
+        - generic [ref=e214]: size/control/medium • 40px
+        - generic [ref=e217]: size/control/large • 48px
+        - generic [ref=e220]: size/touch/minimum • 44px
+    - generic [ref=e223]:
+      - generic [ref=e224]:
+        - heading "Radius & Effects" [level=2] [ref=e225]
+        - paragraph [ref=e226]: 카드 · 선택지 · 버튼의 모서리와 깊이 표현을 공통 변수와 Effect Style로 관리합니다.
+      - generic [ref=e227]: Radius scale
+      - generic [ref=e228]:
+        - generic [ref=e229]: radius/0 • 0px
+        - generic [ref=e232]: radius/4 • 4px
+        - generic [ref=e235]: radius/8 • 8px
+        - generic [ref=e238]: radius/12 • 12px
+        - generic [ref=e241]: radius/16 • 16px
+        - generic [ref=e244]: radius/24 • 24px
+        - generic [ref=e247]: radius/full • pill
+      - generic [ref=e250]: Shadow styles
+      - generic [ref=e251]:
+        - generic [ref=e252]:
+          - generic [ref=e253]: Flottelier/Shadow/Card
+          - generic [ref=e254]: y 2 • blur 8 • opacity 8%
+        - generic [ref=e255]:
+          - generic [ref=e256]: Flottelier/Shadow/Floating
+          - generic [ref=e257]: y 8 • blur 24 • opacity 12%
+        - generic [ref=e258]:
+          - generic [ref=e259]: Flottelier/Shadow/Overlay
+          - generic [ref=e260]: y 16 • blur 40 • opacity 16%
+    - generic [ref=e261]:
+      - generic [ref=e262]:
+        - heading "Button (Permanent Collection Style)" [level=2] [ref=e263]
+        - paragraph [ref=e264]: 3번 Permanent Collection의 웜 린넨 & 클래식 세리프 조형미를 반영한 버튼 컨트롤입니다. Size 2종 × Style 3종 × State 4종으로 총 24개 Variants를 제공합니다.
+        - paragraph [ref=e265]: PROPERTY Label • VARIANTS Size / Style / State • ACCESSIBILITY Focus 2px, 최소 높이 40px
+      - generic [ref=e266]:
+        - button "Craft Stories →" [ref=e267] [cursor=pointer]
+        - button "Craft Stories →" [ref=e268] [cursor=pointer]
+        - button "Craft Stories →" [ref=e269] [cursor=pointer]
+        - button "Craft Stories →" [disabled] [ref=e270]
+        - button "About Atelier" [ref=e271] [cursor=pointer]
+        - button "About Atelier" [ref=e272] [cursor=pointer]
+        - button "About Atelier" [ref=e273] [cursor=pointer]
+        - button "About Atelier" [disabled] [ref=e274]
+        - button "Ritual Warning" [ref=e275] [cursor=pointer]
+        - button "Ritual Warning" [ref=e276] [cursor=pointer]
+        - button "Ritual Warning" [ref=e277] [cursor=pointer]
+        - button "Ritual Warning" [disabled] [ref=e278]
+        - button "Craft Stories →" [ref=e279] [cursor=pointer]
+        - button "Craft Stories →" [ref=e280] [cursor=pointer]
+        - button "Craft Stories →" [ref=e281] [cursor=pointer]
+        - button "Craft Stories →" [disabled] [ref=e282]
+        - button "About Atelier" [ref=e283] [cursor=pointer]
+        - button "About Atelier" [ref=e284] [cursor=pointer]
+        - button "About Atelier" [ref=e285] [cursor=pointer]
+        - button "About Atelier" [disabled] [ref=e286]
+        - button "Ritual Warning" [ref=e287] [cursor=pointer]
+        - button "Ritual Warning" [ref=e288] [cursor=pointer]
+        - button "Ritual Warning" [ref=e289] [cursor=pointer]
+        - button "Ritual Warning" [disabled] [ref=e290]
+    - generic [ref=e291]:
+      - generic [ref=e292]:
+        - heading "Badge" [level=2] [ref=e293]
+        - paragraph [ref=e294]: 리추얼 상태 · 정련 단계 · 친환경 안심 분류 정보를 짧게 표시합니다. Size 2종 × Tone 5종으로 총 10개 Variants를 제공합니다.
+        - paragraph [ref=e295]: PROPERTY Label • VARIANTS Size / Tone • 짧은 명사형 문구 사용
+      - generic [ref=e296]:
+        - generic [ref=e297]: 상태
+        - generic [ref=e298]: 상태
+        - generic [ref=e299]: 상태
+        - generic [ref=e300]: 상태
+        - generic [ref=e301]: 상태
+        - generic [ref=e302]: 상태
+        - generic [ref=e303]: 상태
+        - generic [ref=e304]: 상태
+        - generic [ref=e305]: 상태
+        - generic [ref=e306]: 상태
+    - generic [ref=e308]:
+      - heading "Progress" [level=2] [ref=e309]
+      - paragraph [ref=e310]: 에코-리추얼 진척도 및 소창 길들이기 단계를 표시합니다. Value 5단계 × Tone 2종으로 총 10개 Variants를 제공합니다.
+      - paragraph [ref=e311]: VARIANTS Value / Tone • 단계 전환 시 값과 완료 톤을 함께 변경
+    - generic [ref=e333]:
+      - generic [ref=e334]:
+        - heading "Question / Step Number" [level=2] [ref=e335]
+        - paragraph [ref=e336]: 단계 이동 · 응답 · 채점/정련 상태를 표시합니다. Size 2종 × State 6종으로 총 12개 Variants를 제공합니다.
+        - paragraph [ref=e337]: PROPERTY Number • VARIANTS Size / State • 최소 40px 터치 영역 유지
+      - generic [ref=e338]:
+        - generic [ref=e339]: "1"
+        - generic [ref=e340]: "1"
+        - generic [ref=e341]: "1"
+        - generic [ref=e342]: "1"
+        - generic [ref=e343]: "1"
+        - generic [ref=e344]: "1"
+        - generic [ref=e345]: "1"
+        - generic [ref=e346]: "1"
+        - generic [ref=e347]: "1"
+        - generic [ref=e348]: "1"
+        - generic [ref=e349]: "1"
+        - generic [ref=e350]: "1"
+    - generic [ref=e351]:
+      - generic [ref=e352]:
+        - heading "Quiz / Selection Option" [level=2] [ref=e353]
+        - paragraph [ref=e354]: 안심 큐레이션 답안 선택, 채점, 복습 상태를 하나의 컴포넌트로 관리합니다.
+        - paragraph [ref=e355]: 8 states • Prefix/Label 편집 가능 • 최소 높이 64 • Focus 2px
+      - generic [ref=e356]:
+        - generic [ref=e357]:
+          - generic [ref=e358]: A
+          - generic [ref=e359]: 선택지 내용을 입력하세요 (Default)
+        - generic [ref=e360]:
+          - generic [ref=e361]: A
+          - generic [ref=e362]: 선택지 내용을 입력하세요 (Hover)
+        - generic [ref=e363]:
+          - generic [ref=e364]: A
+          - generic [ref=e365]: 선택지 내용을 입력하세요 (Focus)
+        - generic [ref=e366]:
+          - generic [ref=e367]: A
+          - generic [ref=e368]: 선택지 내용을 입력하세요 (Selected)
+        - generic [ref=e369]:
+          - generic [ref=e370]: A
+          - generic [ref=e371]: 선택지 내용을 입력하세요 (Correct / Success)
+        - generic [ref=e372]:
+          - generic [ref=e373]: A
+          - generic [ref=e374]: 선택지 내용을 입력하세요 (Incorrect / Danger)
+        - generic [ref=e375]:
+          - generic [ref=e376]: A
+          - generic [ref=e377]: 선택지 내용을 입력하세요 (Disabled)
+        - generic [ref=e378]:
+          - generic [ref=e379]: A
+          - generic [ref=e380]: 선택지 내용을 입력하세요 (Review / Warning)
+    - generic [ref=e381]:
+      - generic [ref=e382]:
+        - heading "Timer" [level=2] [ref=e383]
+        - paragraph [ref=e384]: 시험 제한시간 및 소창 정련/삶기 타이머 상태를 명확하게 전달합니다.
+        - paragraph [ref=e385]: Default • Warning • Danger • Time 편집 가능
+      - generic [ref=e386]:
+        - generic [ref=e387]: 00:24:36
+        - generic [ref=e388]: 00:24:36
+        - generic [ref=e389]: 00:24:36
+    - generic [ref=e390]:
+      - generic [ref=e391]:
+        - heading "Card" [level=2] [ref=e392]
+        - paragraph [ref=e393]: 대시보드 통계, 해설, 결과 정보를 일관된 표면 위에 구성합니다.
+        - paragraph [ref=e394]: Base • Stat • Explanation • Result • Title/Body 편집 가능
+      - generic [ref=e395]:
+        - generic [ref=e396]:
+          - generic [ref=e397]: BASIC
+          - heading "카드 제목" [level=3] [ref=e398]
+          - paragraph [ref=e399]: 학습 및 에코-리추얼 제품 정보를 입력하세요.
+        - generic [ref=e400]:
+          - generic [ref=e401]: STAT
+          - heading "카드 제목" [level=3] [ref=e402]
+          - paragraph [ref=e403]: 학습 및 에코-리추얼 제품 정보를 입력하세요.
+        - generic [ref=e404]:
+          - generic [ref=e405]: EXPLANATION
+          - heading "카드 제목" [level=3] [ref=e406]
+          - paragraph [ref=e407]: 학습 및 에코-리추얼 제품 정보를 입력하세요.
+        - generic [ref=e408]:
+          - generic [ref=e409]: RESULT
+          - heading "카드 제목" [level=3] [ref=e410]
+          - paragraph [ref=e411]: 학습 및 에코-리추얼 제품 정보를 입력하세요.
+    - generic [ref=e412]:
+      - generic [ref=e413]:
+        - heading "최종 웹디자인 (Final Responsive Web Design)" [level=2] [ref=e414]
+        - paragraph [ref=e415]: mira의 파스텔 오라 배경과 Here & Away의 에디토리얼 히어로 오버랩, 그리고 3번 Permanent Collection 세리프 버튼이 완벽하게 결합된 완성형 플로뜰리에 웹 쇼케이스입니다.
+      - generic [ref=e416]:
+        - navigation [ref=e417]:
+          - generic [ref=e418]:
+            - text: Flottelier
+            - generic [ref=e419]: 플로뜰리에
+          - generic [ref=e420]:
+            - link "• 4 Rituals" [ref=e421] [cursor=pointer]:
+              - /url: "#b14"
+            - link "Craft Atelier" [ref=e422] [cursor=pointer]:
+              - /url: "#b14"
+            - link "Zero Proof" [ref=e423] [cursor=pointer]:
+              - /url: "#b14"
+            - button "Collection" [ref=e424] [cursor=pointer]
+        - generic [ref=e425]:
+          - generic [ref=e426]: FLOTTELIER • THE ART OF SLOW RITUAL
+          - generic [ref=e427]:
+            - generic [ref=e428] [cursor=pointer]: Morning Pure Cleansing, Atelier
+            - generic [ref=e429] [cursor=pointer]: Evening Bath & Spa Ritual, Forest
+            - generic [ref=e430] [cursor=pointer]: Soft Baby & Gentle Care, Earth
+            - generic [ref=e431] [cursor=pointer]: Mindful Sochang Boiling, Ground
+            - generic [ref=e432] [cursor=pointer]: Natural Ecru Cotton Towel, Living
+          - generic:
+            - img "플로뜰리에 소창 아틀리에"
+          - generic [ref=e433]:
+            - button "소창 컬렉션 보기 →" [ref=e434] [cursor=pointer]
+            - button "공방 스토리 탐색" [ref=e435] [cursor=pointer]
+        - generic [ref=e437]:
+          - generic [ref=e438]:
+            - generic [ref=e439]: 🌿
+            - generic [ref=e440]: 시간의 결을 품은 소창 공방
+          - generic [ref=e441]:
+            - generic [ref=e442]: THE CRAFT OF ATELIER
+            - heading "쓸수록 살결에 맞춰 부드러워지는 단 하나의 반려(伴侶) 오브제" [level=3] [ref=e443]: 쓸수록 살결에 맞춰 부드러워지는단 하나의 반려(伴侶) 오브제
+            - paragraph [ref=e444]: 100% 무형광 순면 소창과 독자적인 감성 누빔 구조. 당신의 일상 속 세안과 가사 루틴을 마음을 정돈하는 따뜻한 치유의 의식으로 바꿉니다.
+            - button "100% 무형광 시험 성적서 보기" [ref=e446] [cursor=pointer]
